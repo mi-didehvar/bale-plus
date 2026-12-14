@@ -1,0 +1,48 @@
+.balake-shortcut {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 8px;
+  border: 0;
+  background: transparent;
+  color: var(--color-neutrals-n-300, #777);
+  font: inherit;
+  text-align: center;
+  cursor: pointer;
+}
+.balake-shortcut-add { gap: 0; }
+.balake-shortcut-wrapper { position: relative; display: flex; align-self: center; width: fit-content; }
+.balake-shortcut-delete { position: absolute; top: 2px; left: 2px; display: flex; align-items: center; justify-content: center; box-sizing: border-box; width: 18px; height: 18px; padding: 0; border: 0; border-radius: 50%; background: #d32f2f; cursor: pointer; }
+.balake-shortcut-delete::before, .balake-shortcut-delete::after { content: ""; position: absolute; width: 9px; height: 2px; border-radius: 1px; background: white; }
+.balake-shortcut-delete::before { transform: rotate(45deg); }
+.balake-shortcut-delete::after { transform: rotate(-45deg); }
+.balake-shortcut-delete:focus-visible { outline: 2px solid #4255d4; outline-offset: 2px; }
+.balake-shortcut-icon { display: grid; place-items: center; width: 24px; height: 24px; font-size: 26px; line-height: 1; }
+.balake-shortcut-icon img { width: 24px; height: 24px; object-fit: contain; }
+.balake-shortcut-label { max-width: 90px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 12px; line-height: 20px; }
+.balake-shortcut:focus-visible { outline: 2px solid #4255d4; outline-offset: 2px; }
+.balake-dialog { width: min(360px, calc(100vw - 48px)); padding: 24px; border: 0; border-radius: 12px; color: #202124; background: white; font: inherit; }
+.balake-dialog::backdrop { background: rgba(0, 0, 0, .45); }
+.balake-dialog h2 { margin: 0 0 16px; font-size: 18px; }
+.balake-hidden-list { max-height: 50vh; overflow-y: auto; margin-bottom: 16px; }
+.balake-hidden-row { border-bottom: 1px solid #ddd; overflow-wrap: anywhere; cursor: pointer; }
+.balake-hidden-row:not(:has([data-balake-in-dialog])) { padding: 10px 0; }
+.balake-context-menu { position: fixed; z-index: 1; padding: 4px; border: 1px solid #ddd; border-radius: 8px; background: white; box-shadow: 0 4px 16px #0003; }
+.balake-context-menu[hidden] { display: none; }
+.balake-context-menu button { display: block; padding: 8px 16px; border: 0; border-radius: 4px; background: transparent; color: #202124; font: inherit; cursor: pointer; }
+.balake-context-menu button:hover, .balake-context-menu button:focus-visible { background: #eef0ff; }
+.balake-dialog label { display: block; margin-bottom: 12px; font-size: small; }
+.balake-dialog input { box-sizing: border-box; display: block; width: 100%; margin-top: 4px; padding: 8px; border: 1px solid #aaa; border-radius: 6px; font: inherit; }
+.balake-actions { display: flex; gap: 8px; justify-content: flex-start; }
+.balake-actions button { padding: 8px 16px; border: 0; border-radius: 6px; cursor: pointer; font: inherit; }
+.balake-actions button[type="submit"] { background: #4255d4; color: white; }
+.balake-error { color: #a02626; }
+.balake-error:empty { display: none; }
+@media (max-width: 600px) {
+  .NQWeKw > [data-balake-shortcut="true"] { display: none !important; }
+}
+@media not all and (max-width: 600px) {
+  [data-balake-hidden-dialog]:not([data-balake-in-dialog]) { display: none !important; }
+}
