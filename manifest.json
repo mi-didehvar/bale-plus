@@ -7,8 +7,8 @@
     }
   },
   "name": "بله پلاس",
-  "version": "0.1.0",
-  "description": "Select an element on the current page.",
+  "version": "1.0.0",
+  "description": "Hide chats, add shortcuts, and write with AI on Bale Web.",
   "icons": { "128": "icon-128.png" },
   "permissions": ["activeTab", "scripting", "storage"],
   "optional_host_permissions": ["https://*/*", "http://*/*"],

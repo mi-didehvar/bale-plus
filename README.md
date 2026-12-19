@@ -20,6 +20,10 @@ Select the sparkle icon in the message composer, then use the gear to open a set
 
 Install [Bale Plus from Firefox Add-ons](https://addons.mozilla.org/en-US/firefox/addon/bale-plus/).
 
+## Changes in 1.0.0
+
+- Added AI-assisted writing in the message composer using a configurable OpenAI-compatible service.
+
 ## Coming features
 
 - Add favorite chats.
