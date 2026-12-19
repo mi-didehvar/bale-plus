@@ -12,16 +12,15 @@ Select **چت‌های مخفی** in the navigation bar to view hidden chats. Cl
 
 Select **افزودن شورت کات** in the navigation bar and enter a title, a website URL, and an optional icon URL. Your shortcuts appear in the navigation bar and open in a new tab. Use the delete button on a shortcut to remove it.
 
+## AI writing
+
+Select the sparkle icon in the message composer, then use the gear to open a settings window and configure an OpenAI-compatible API base URL (for example `https://api.openai.com/v1`), API key, and model. Grant access to the configured service when prompted. Enter a request and select the generate button to append the response to your current draft. Generation can be cancelled or stopped by closing the dialog. Settings, including the API key, are stored locally in extension storage. The prompt is sent to the configured service.
+
 ## Installation
 
-1. Download or clone this repository to your computer.
-2. Open Firefox and go to `about:debugging`.
-3. Select **This Firefox**, then **Load Temporary Add-on**.
-4. Select the repository's `manifest.json` file.
-5. Open `https://web.bale.ai/` and start using Bale Plus.
+Install [Bale Plus from Firefox Add-ons](https://addons.mozilla.org/en-US/firefox/addon/bale-plus/).
 
 ## Coming features
 
-- Publish on Mozilla Add-ons.
 - Add favorite chats.
 - Add quick responses.

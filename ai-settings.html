@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head><meta charset="utf-8"><link rel="stylesheet" href="ai.css"><title>تنظیمات هوش مصنوعی</title></head>
+<body class="balake-ai-settings-page">
+<h2>تنظیمات هوش مصنوعی</h2>
+<form>
+  <label>نشانی پایه API<input name="baseUrl" type="url" required dir="ltr" placeholder="https://api.openai.com/v1"></label>
+  <label>کلید API<input name="token" type="password" required dir="ltr" autocomplete="off"></label>
+  <label>مدل<input name="model" required dir="ltr" placeholder="gpt-4o-mini"></label>
+  <p class="balake-error" role="alert"></p><p class="balake-ai-status" role="status"></p>
+  <button type="submit">ذخیره</button>
+</form>
+<script src="ai-settings.js"></script>
+</body>
+</html>

@@ -1,5 +1,7 @@
 const enabled = document.getElementById("enabled");
 const status = document.getElementById("status");
+const accentColor = document.getElementById("accent-color");
+const accentReset = document.getElementById("accent-reset");
 
 function showStatus(message, error = false) {
   status.textContent = message;
@@ -13,6 +15,35 @@ browser.storage.local.get("shortcutsEnabled").then((result) => {
 
 browser.storage.onChanged.addListener((changes, area) => {
   if (area === "local" && changes.shortcutsEnabled) enabled.checked = changes.shortcutsEnabled.newValue !== false;
+  if (area === "local" && changes.accentColor) updateAccent(changes.accentColor.newValue);
+});
+
+function updateAccent(value) {
+  accentColor.value = /^#[0-9a-f]{6}$/i.test(value || "") ? value : "#4255d4";
+  accentReset.disabled = !value;
+}
+
+browser.storage.local.get("accentColor").then(({ accentColor: value }) => {
+  updateAccent(value);
+  accentColor.disabled = false;
+}).catch(() => showStatus("خواندن رنگ اصلی انجام نشد.", true));
+
+accentColor.addEventListener("change", async () => {
+  try {
+    await browser.storage.local.set({ accentColor: accentColor.value });
+    showStatus("");
+  } catch (error) {
+    showStatus("ذخیره رنگ اصلی انجام نشد.", true);
+  }
+});
+
+accentReset.addEventListener("click", async () => {
+  try {
+    await browser.storage.local.remove("accentColor");
+    showStatus("");
+  } catch (error) {
+    showStatus("بازگردانی رنگ اصلی انجام نشد.", true);
+  }
 });
 
 enabled.addEventListener("change", async () => {
@@ -30,8 +61,8 @@ enabled.addEventListener("change", async () => {
 
 document.getElementById("backup").addEventListener("click", async () => {
   try {
-    const data = await browser.storage.local.get(["shortcuts", "shortcutsEnabled", "hiddenDialogKeys", "hiddenDialogNames"]);
-    const backup = { version: 1, shortcuts: data.shortcuts || [], shortcutsEnabled: data.shortcutsEnabled !== false, hiddenDialogKeys: data.hiddenDialogKeys || [], hiddenDialogNames: data.hiddenDialogNames || {} };
+    const data = await browser.storage.local.get(["shortcuts", "shortcutsEnabled", "hiddenDialogKeys", "hiddenDialogNames", "accentColor"]);
+    const backup = { version: 1, shortcuts: data.shortcuts || [], shortcutsEnabled: data.shortcutsEnabled !== false, hiddenDialogKeys: data.hiddenDialogKeys || [], hiddenDialogNames: data.hiddenDialogNames || {}, accentColor: data.accentColor || null };
     const objectUrl = URL.createObjectURL(new Blob([JSON.stringify(backup, null, 2)], { type: "application/json" }));
     const link = document.createElement("a");
     link.href = objectUrl;

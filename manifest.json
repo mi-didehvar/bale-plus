@@ -1,15 +1,22 @@
 {
   "manifest_version": 3,
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "bale-plus@iman",
+      "data_collection_permissions": { "required": ["none"] }
+    }
+  },
   "name": "بله پلاس",
   "version": "0.1.0",
   "description": "Select an element on the current page.",
   "icons": { "128": "icon-128.png" },
   "permissions": ["activeTab", "scripting", "storage"],
+  "optional_host_permissions": ["https://*/*", "http://*/*"],
   "background": { "scripts": ["background.js"] },
   "content_scripts": [{
     "matches": ["https://web.bale.ai/*"],
-    "js": ["hidden-dialogs.js", "shortcuts.js"],
-    "css": ["shortcuts.css"],
+    "js": ["hidden-dialogs.js", "shortcuts.js", "ai.js"],
+    "css": ["shortcuts.css", "ai.css"],
     "run_at": "document_start"
   }],
   "action": {
